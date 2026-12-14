@@ -5,6 +5,10 @@ on: [push, workflow_dispatch]
 permissions:
   contents: write
 
+defaults:
+  run:
+    working-directory: bastion-mc/bastion-mc
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,4 +26,4 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Bastion MC 1.0.${{ github.run_number }}
-          files: build/libs/bastionmc-1.0.${{ github.run_number }}.jar
+          files: bastion-mc/bastion-mc/build/libs/bastionmc-1.0.${{ github.run_number }}.jar
