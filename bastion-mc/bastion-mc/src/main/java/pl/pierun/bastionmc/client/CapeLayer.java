@@ -27,7 +27,7 @@ public class CapeLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
                        float limbSwingAmount, float pt, float age, float yaw, float pitch) {
         if (p != Minecraft.getInstance().player || p.isInvisible() || !p.isModelPartShown(PlayerModelPart.CAPE)) return;
         if (p.getSkin().capeTexture() != null || p.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) return;
-        int n = State.cape();
+        int n = System.currentTimeMillis() < ClientGame.previewUntil ? ClientGame.previewCape : State.cape();
         if (n <= 0) return;
         pose.pushPose();
         pose.translate(0.0F, 0.0F, 0.125F);

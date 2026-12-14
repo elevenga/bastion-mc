@@ -14,6 +14,9 @@ import pl.pierun.bastionmc.State;
 
 @EventBusSubscriber(modid = BastionMc.ID, value = Dist.CLIENT)
 public final class ClientGame {
+    public static int previewCape;
+    public static long previewUntil;
+
     private ClientGame() {
     }
 
@@ -37,6 +40,12 @@ public final class ClientGame {
                     c.getSource().sendSuccess(() -> Component.literal("Peleryna zdjęta."), false);
                     return 1;
                 }))
+                .then(Commands.literal("podglad").then(Commands.argument("numer", IntegerArgumentType.integer(1)).executes(c -> {
+                    previewCape = IntegerArgumentType.getInteger(c, "numer");
+                    previewUntil = System.currentTimeMillis() + 10_000;
+                    c.getSource().sendSuccess(() -> Component.literal("Podgląd peleryny " + previewCape + " przez 10 sekund."), false);
+                    return 1;
+                })))
                 .then(Commands.literal("odswiez").executes(c -> {
                     Capes.reload();
                     c.getSource().sendSuccess(() -> Component.literal("Wczytano grafiki pelerynek od nowa."), false);
