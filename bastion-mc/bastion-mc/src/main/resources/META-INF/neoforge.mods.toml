@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="bastionmc"
+version="${version}"
+displayName="Bastion MC"
+description='''Nagrody za serię z Bastiona: pelerynki i efekt Pamięć.'''
+
+[[dependencies.bastionmc]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.bastionmc]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
