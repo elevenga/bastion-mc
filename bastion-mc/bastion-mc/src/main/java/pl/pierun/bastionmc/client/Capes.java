@@ -25,6 +25,10 @@ public final class Capes {
     private Capes() {
     }
 
+    public static int current() {
+        return System.currentTimeMillis() < ClientGame.previewUntil ? ClientGame.previewCape : State.cape();
+    }
+
     public static ResourceLocation texture(int n) {
         return CACHE.computeIfAbsent(n, k -> {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(BastionMc.ID, "cape_" + k + "_" + version);

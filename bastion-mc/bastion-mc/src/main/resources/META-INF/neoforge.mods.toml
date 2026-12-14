@@ -2,6 +2,9 @@ modLoader="javafml"
 loaderVersion="[1,)"
 license="All Rights Reserved"
 
+[[mixins]]
+config="bastionmc.mixins.json"
+
 [[mods]]
 modId="bastionmc"
 version="${version}"
