@@ -1,16 +1,9 @@
 name: Build
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 permissions:
   contents: write
-
-defaults:
-  run:
-    working-directory: bastion-mc
 
 jobs:
   build:
@@ -29,4 +22,4 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Bastion MC 1.0.${{ github.run_number }}
-          files: bastion-mc/build/libs/bastionmc-1.0.${{ github.run_number }}.jar
+          files: build/libs/bastionmc-1.0.${{ github.run_number }}.jar
